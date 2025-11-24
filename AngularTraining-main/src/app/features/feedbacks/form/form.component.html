@@ -1,0 +1,86 @@
+<!-- src/app/feedbacks/form/form.component.html -->
+<div class="container my-5">
+
+  <!-- Formulaire -->
+  <div class="card shadow mb-5">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">
+        {{ editingFeedback ? 'Modifier votre avis' : 'Donnez votre avis' }}
+      </h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label class="form-label">Commentaire</label>
+          <textarea class="form-control" rows="5" formControlName="comment"
+                    placeholder="Partagez votre expérience..."></textarea>
+          <small class="text-danger"
+                 *ngIf="feedbackForm.get('comment')?.invalid && feedbackForm.get('comment')?.touched">
+            Minimum 10 caractères.
+          </small>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Note : {{ feedbackForm.value.rating }}/5</label>
+          <div class="d-flex gap-2 fs-2">
+            <span *ngFor="let n of [1,2,3,4,5]"
+                  class="text-warning cursor-pointer"
+                  [class.text-muted]="n > feedbackForm.value.rating"
+                  (click)="feedbackForm.patchValue({rating: n})">
+              ★
+            </span>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success btn-lg"
+                  [disabled]="feedbackForm.invalid">
+            {{ editingFeedback ? 'Mettre à jour' : 'Envoyer' }}
+          </button>
+          <button type="button" *ngIf="editingFeedback"
+                  class="btn btn-secondary btn-lg" (click)="cancelEdit()">
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des avis -->
+  <h2>{{ feedbacks.length }} avis</h2>
+
+  <div *ngIf="feedbacks.length === 0" class="alert alert-info">
+    Aucun avis pour le moment.
+  </div>
+
+  <div *ngFor="let f of feedbacks" class="card mb-3">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <div>
+          <div class="mb-2">
+            <span class="text-warning fs-4">
+              <ng-container *ngFor="let i of [1,2,3,4,5]">
+                {{ i <= f.rating ? '★' : '☆' }}
+              </ng-container>
+            </span>
+            <strong class="ms-2">{{ f.rating }}/5</strong>
+          </div>
+          <p class="mb-2">{{ f.comment }}</p>
+          <small class="text-muted">
+            Le {{ f.date | date:'dd/MM/yyyy à HH:mm' }}
+          </small>
+        </div>
+        <div class="d-flex flex-column gap-2">
+          <button class="btn btn-outline-primary btn-sm" (click)="editFeedback(f)">
+            Modifier
+          </button>
+          <button class="btn btn-outline-danger btn-sm" (click)="deleteFeedback(f.id!)">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
