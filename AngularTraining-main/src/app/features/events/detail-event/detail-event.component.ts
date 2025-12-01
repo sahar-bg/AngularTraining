@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {EventsService} from '../../../shared/data/events.service';
 import {Eventy} from '../../../models/eventy';
-
+import { CartEventComponent } from '../../../layout/cart-event/cart-event.component';
 @Component({
   selector: 'app-detail-event',
   templateUrl: './detail-event.component.html',

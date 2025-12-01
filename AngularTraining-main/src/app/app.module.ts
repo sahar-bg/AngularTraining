@@ -10,6 +10,8 @@ import { NotFoundComponent } from './layout/not-found/not-found.component';
 import {ListEventComponent} from './features/events/list-event/list-event.component';
 import {FormsModule} from '@angular/forms';
 import {HttpClientModule} from '@angular/common/http';
+import { CartEventComponent } from "./layout/cart-event/cart-event.component";
+
 
 @NgModule({
   declarations: [
@@ -24,7 +26,8 @@ import {HttpClientModule} from '@angular/common/http';
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
-  ],
+    CartEventComponent
+],
   providers: [],
   bootstrap: [AppComponent]
 })

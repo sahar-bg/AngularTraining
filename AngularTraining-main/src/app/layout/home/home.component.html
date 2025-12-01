@@ -1,4 +1,5 @@
 <!-- Section Hero -->
+   
 <section class="bg-light py-5 text-center">
   <div class="container">
     <h1 class="display-5 fw-bold">Bienvenue sur EventHub</h1>
@@ -50,3 +51,9 @@
     </div>
   </div>
 </section>
+<div class="row g-4">
+  <div class="col-md-4" *ngFor="let event of events">
+    <app-card-event [e]="event"></app-card-event>
+  </div>
+</div>
+

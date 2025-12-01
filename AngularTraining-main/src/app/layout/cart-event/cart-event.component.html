@@ -1,0 +1,29 @@
+<div class="card h-100 shadow-lg rounded-3">
+  <img [src]="e.imageUrl" class="card-img-top" style="height:200px;object-fit:cover;" alt="Event image">
+  <div class="card-body">
+    <h5 class="card-title d-flex justify-content-between align-items-center">
+      <span [ngStyle]="{'color': e.nbPlaces === 0 ? 'red' : 'green'}">{{ e.title }}</span>
+      <span class="badge bg-primary">❤️ {{ e.nbrLike }}</span>
+    </h5>
+    <p class="text-muted">{{ e.location }}</p>
+    <p class="fw-semibold">Prix : {{ e.price }} €</p>
+    <p class="fw-bold">Places : {{ e.nbPlaces }}</p>
+    <p class="text-secondary">{{ e.description }}</p>
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-sm" 
+              [ngClass]="{'btn-danger': e.nbrLike >= 5,'btn-warning': e.nbrLike < 5}" 
+              (click)="nbrLike(e)">
+        👍 Like {{ e.nbrLike }}
+      </button>
+
+      <button class="btn btn-sm btn-success" [disabled]="e.nbPlaces===0" (click)="nbrPlaceDecr(e)">
+        🎟️ Acheter
+      </button>
+    </div>
+
+    <div class="mt-2 text-end text-muted">
+      <small>{{ e.date | date:'dd/MM/yyyy' }}</small>
+    </div>
+  </div>
+</div>

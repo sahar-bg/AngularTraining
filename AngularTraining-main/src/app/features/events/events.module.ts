@@ -7,9 +7,10 @@ import {ListEventComponent} from './list-event/list-event.component';
 import { DetailEventComponent } from './detail-event/detail-event.component';
 import {FormsModule} from "@angular/forms";
 import { SideBarComponent } from './side-bar/side-bar.component';
-import { CardEventComponent } from './card-event/card-event.component';
+
 import {SharedModule} from '../../shared/shared.module';
 import { FormEventComponent } from './form-event/form-event.component';
+import { CartEventComponent } from '../../layout/cart-event/cart-event.component';
 
 
 @NgModule({
@@ -18,15 +19,15 @@ import { FormEventComponent } from './form-event/form-event.component';
     ListEventComponent,
     DetailEventComponent,
     SideBarComponent,
-    CardEventComponent,
+  
     FormEventComponent
   ],
   imports: [
     CommonModule,
     EventsRoutingModule,
     FormsModule,
-    SharedModule
-  ]
+    SharedModule,
+    CartEventComponent  ]
 
 })
 export class EventsModule { }

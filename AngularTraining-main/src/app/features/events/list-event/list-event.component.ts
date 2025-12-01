@@ -3,6 +3,8 @@ import {Eventy} from '../../../models/eventy';
 import {EventsService} from '../../../shared/data/events.service';
 
 
+
+
 @Component({
   selector: 'app-list-event',
   templateUrl: './list-event.component.html',
